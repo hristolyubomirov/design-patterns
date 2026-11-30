@@ -17,6 +17,12 @@ import structural.Adapter.AdapterPrinter;
 import structural.Adapter.LegacyPrinter;
 import structural.Bridge.Blue;
 import structural.Bridge.Square;
+import structural.Decorator.EmailNotifier;
+import structural.Decorator.SmsDecorator;
+import structural.Decorator.WhatsappDecorator;
+import creational.BuilderV2.Coffee;
+import creational.BuilderV2.CoffeeBuilder;
+
 import java.util.*;
 public class Main {
     public static void main(String[] args) {
@@ -159,10 +165,42 @@ public class Main {
 
         client.makeOrder(List.of("someFood1","someFood2"));
 
+//Decorator - Structural
+        // idea: to add behaviors by wrapping the original object with decorators
 
+        EmailNotifier notifier =new EmailNotifier();
+        SmsDecorator sms = new SmsDecorator(notifier);
+        WhatsappDecorator ws = new WhatsappDecorator(sms);
 
+        ws.send("Hello world from server.");
 
+//        Notifier notifier = new WhatsappDecorator(
+//                new SmsDecorator(
+//                        new EmailNotifier()
+//                )
+//        );
+//
+//        notifier.send("Hello world from server.");
 
+////Builder -> Coffee
+//        CoffeeBuilder cf= new CoffeeBuilder();
+//        cf.addMilk();
+//        cf.makeHot();
+//        cf.addSugar();
+//        Coffee madeCoffee = cf.build();
+//        madeCoffee.display();
+
+        // happens since each method returns void and cannot use chain methods
+
+        // fix by returning CoffeeBuilder
+
+        Coffee coffee = new CoffeeBuilder()
+                .addMilk()
+                .addSugar()
+                .makeHot()
+                .build();
+
+        coffee.display();
 
 
 

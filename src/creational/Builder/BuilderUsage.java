@@ -1,5 +1,7 @@
 package creational.Builder;
 
+//Coffee -> Builder
+//BuilderUsage -> Builder
 public class BuilderUsage{
     private final String first;
     private final String second;
