@@ -5,6 +5,7 @@ import behavioral.Observer2.RObserver1;
 import behavioral.Observer2.RObserver2;
 import behavioral.Observer2.Weather;
 import behavioral.Strategy.*;
+import combined.ObserverCommandState.smartlight.SmartLight;
 import creational.Builder.BuilderUsage;
 import creational.Factory.RoadDelivery;
 import creational.Factory.SeaDelivery;
@@ -201,6 +202,17 @@ public class Main {
                 .build();
 
         coffee.display();
+
+
+
+        //combined
+        SmartLight light = new SmartLight();
+        light.turnOn();
+        light.turnOn();
+        light.turnOff();
+        light.turnOff();
+
+
 
 
 
