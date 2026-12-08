@@ -5,6 +5,11 @@ import behavioral.Observer2.RObserver1;
 import behavioral.Observer2.RObserver2;
 import behavioral.Observer2.Weather;
 import behavioral.Strategy.*;
+import combined.ObserverCommandState.Command.CommandInvoker;
+import combined.ObserverCommandState.Command.TurnOnLightCommand;
+import combined.ObserverCommandState.Event.EventBus;
+import combined.ObserverCommandState.Event.HomeEventListener;
+import combined.ObserverCommandState.Event.MotionSensor;
 import combined.ObserverCommandState.smartlight.SmartLight;
 import creational.Builder.BuilderUsage;
 import creational.Factory.RoadDelivery;
@@ -25,6 +30,7 @@ import creational.BuilderV2.Coffee;
 import creational.BuilderV2.CoffeeBuilder;
 
 import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -212,9 +218,27 @@ public class Main {
         light.turnOff();
         light.turnOff();
 
+//
+//        SmartLight l = new SmartLight();
+//        TurnOnLightCommand turnOn = new TurnOnLightCommand(l);
+//        CommandInvoker invoker = new CommandInvoker();
+//
+//        invoker.executeCommand(turnOn);
+
+    //Event-driven smart home: Observer add
 
 
+        SmartLight l = new SmartLight();
+        TurnOnLightCommand turnOn = new TurnOnLightCommand(l);
+        CommandInvoker invoker = new CommandInvoker();
 
+        EventBus eBus=new EventBus();
+        HomeEventListener listener = new HomeEventListener(invoker,turnOn);
+        eBus.subscribe(listener);
+        MotionSensor sensor = new MotionSensor(eBus);
+        sensor.detectsMotion();
+
+//        invoker.executeCommand(turnOn);
 
 
 
